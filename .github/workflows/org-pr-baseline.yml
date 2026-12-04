@@ -1,0 +1,72 @@
+name: Organization PR baseline
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Organization PR baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14"
+      - name: Validate changed source and dependency manifests
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          python - <<'PYTHON'
+          import ast
+          import json
+          import os
+          import subprocess
+          import sys
+          import tomllib
+
+          base = os.environ["BASE_SHA"]
+          if not base:
+              raise SystemExit("Missing pull request or merge-group base commit")
+          paths = subprocess.check_output(
+              ["git", "diff", "--name-only", "--diff-filter=ACMR", "-z", base, "HEAD"]
+          ).decode().split("\0")
+          errors = []
+          checked = 0
+          for path in filter(None, paths):
+              # Read Git blobs, not working-tree symlinks or executable project code.
+              raw = subprocess.check_output(["git", "show", f"HEAD:{path}"])
+              if b"\0" in raw:
+                  continue
+              try:
+                  if path.endswith(".py"):
+                      ast.parse(raw, filename=path)
+                      checked += 1
+                  elif path.endswith(".toml") or path.endswith("/uv.lock") or path == "uv.lock":
+                      tomllib.loads(raw.decode("utf-8"))
+                      checked += 1
+                  elif path.rsplit("/", 1)[-1] in {
+                      "package.json", "package-lock.json", "npm-shrinkwrap.json", "composer.json"
+                  }:
+                      json.loads(raw)
+                      checked += 1
+                  # Reject unresolved Git conflict markers in changed text files.
+                  lines = raw.splitlines()
+                  if any(line.startswith(b"<<<<<<< ") for line in lines) and any(
+                      line.startswith(b">>>>>>> ") for line in lines
+                  ):
+                      raise ValueError("unresolved merge conflict markers")
+              except (SyntaxError, ValueError, UnicodeError) as error:
+                  errors.append(f"{path!r}: {type(error).__name__}")
+          for error in errors:
+              print(error)
+          print(f"Validated {checked} Python/TOML/dependency JSON files; checked changed text for conflicts.")
+          sys.exit(bool(errors))
+          PYTHON
