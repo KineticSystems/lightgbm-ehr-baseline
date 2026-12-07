@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 EXPECTED = {
-    "accelerate": "0.20.3",
+    "accelerate": "0.21.0",
     "einops": "0.8.2",
     "h5pickle": "0.4.2",
     "h5py": "3.16.0",
@@ -22,12 +22,12 @@ EXPECTED = {
     "polars": "1.43.2",
     "recurrent-memory-transformer-pytorch": "0.2.2",
     "scikit-learn": "1.7.2",
-    "tokenizers": "0.13.3",
+    "tokenizers": "0.15.2",
     "torch": "2.7.0+cu128",
     "torchaudio": "2.7.0+cu128",
     "torchvision": "0.22.0+cu128",
     "tqdm": "4.70.0",
-    "transformers": "4.30.1",
+    "transformers": "4.36.2",
 }
 
 
