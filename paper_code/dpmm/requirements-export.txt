@@ -48,7 +48,7 @@ packaging==24.1
 pandas==2.2.3
 parso==0.8.4
 pexpect==4.9.0
-pillow==10.4.0
+pillow==13.0.0
 platformdirs==4.3.6
 polars==1.43.2
 polars-runtime-32==1.43.2
