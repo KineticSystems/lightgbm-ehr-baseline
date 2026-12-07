@@ -3,9 +3,9 @@
 
 ## Install Requirements
 - NOTE: This repository requires `python>=3.9` and `Java>=8`
-- NOTE: Since there is a performance issue related to `transformers` library, it is recommended to use `transformers==4.29.1`.
+- NOTE: The original pipeline recommended `transformers==4.29.1` for performance. Use `transformers==4.36.2` to include the fixes for CVE-2023-6730 and CVE-2023-7018; recheck performance and cohort outputs after rebuilding the environment.
 ```
-pip install numpy pandas tqdm treelib transformers==4.29.1 pyspark
+pip install numpy pandas tqdm treelib transformers==4.36.2 pyspark
 ```
 ## How to Use
 ```
