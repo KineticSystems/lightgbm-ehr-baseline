@@ -1,4 +1,5 @@
 # Frozen export environment for ddl_cxr.
+# Pillow security pin refreshed for CVE-2023-50447; recreate this environment.
 # Python 3.8.20. Every export and check script runs
 # .venv/bin/python from this directory; see EXPORT_GUIDE.md for how to
 # create it.
@@ -67,7 +68,7 @@ omegaconf==2.3.0
 packaging==21.0
 pandas==2.0.3
 parso==0.8.7
-Pillow==9.5.0
+Pillow==10.4.0
 polars==1.8.2
 propcache==0.2.0
 protobuf==4.25.9

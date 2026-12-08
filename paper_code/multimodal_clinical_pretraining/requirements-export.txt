@@ -1,4 +1,5 @@
 # Frozen export environment for multimodal_clinical_pretraining.
+# Pillow security pin refreshed for CVE-2023-50447; recreate this environment.
 # Python 3.9.16. Every export and check script runs
 # .venv/bin/python from this directory; see EXPORT_GUIDE.md for how to
 # create it.
@@ -36,7 +37,7 @@ networkx==3.0
 numpy==1.26.2
 packaging==23.2
 pandas==2.1.3
-Pillow==9.3.0
+Pillow==11.3.0
 polars==1.32.3
 protobuf==4.25.0
 psutil==5.9.6

@@ -21,7 +21,7 @@ EXPECTED = {
     "numpy": "1.21.6",
     "omegaconf": "2.3.0",
     "pandas": "2.0.3",
-    "Pillow": "9.5.0",
+    "Pillow": "10.4.0",
     "pytorch-lightning": "1.9.5",
     "scikit-learn": "1.3.0",
     "taming-transformers-rom1504": "0.0.6",
