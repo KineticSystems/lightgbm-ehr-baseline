@@ -1,5 +1,6 @@
 # Released direct dependencies, preserving pins except for the mutually matched
-# PyTorch family installed separately by setup_gpu_env.sh for CUDA 12.8.
+# PyTorch family installed separately by setup_gpu_env.sh for CUDA 12.8,
+# and NLTK upgraded to the supported security release.
 accelerate==0.6.0
 datasets==2.5.1
 evaluate==0.2.2
@@ -13,7 +14,7 @@ tensorboardX==2.4.1
 tokenizers==0.11.5
 tqdm==4.62.3
 transformers==4.16.2
-nltk==3.8.1
+nltk==3.10.4
 
 # Required by the released TensorBoardX pin; unconstrained protobuf 5 fails at
 # import time. This is the compatibility pin established in the frozen audit.
