@@ -11,7 +11,7 @@ numpy==1.21.2
 omegaconf==2.3.0
 packaging==21.0
 pandas==2.0.3
-Pillow==9.5.0
+Pillow==10.4.0
 pudb==2024.1
 pytorch_lightning==1.4.2
 PyYAML==6.0.1
