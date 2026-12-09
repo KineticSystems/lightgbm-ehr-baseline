@@ -62,7 +62,6 @@ labels==20.1.0
 Markdown==3.7
 MarkupSafe==2.1.5
 matplotlib==3.4.3
-monai==0.9.1
 more-itertools==10.2.0
 multidict==6.0.5
 natsort==8.4.0
