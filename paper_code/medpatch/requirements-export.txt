@@ -8,6 +8,6 @@ polars==1.8.2
 pyarrow==17.0.0
 python-dateutil==2.9.0.post0
 pytz==2026.3.post1
-PyYAML==5.3.1
+PyYAML==6.0.3
 six==1.17.0
 tqdm==4.67.1
