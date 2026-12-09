@@ -127,7 +127,7 @@ statsmodels==0.12.2
 swagger-spec-validator @ file:///home/conda/feedstock_root/build_artifacts/swagger-spec-validator_1593189905517/work
 swifter==1.4.0
 tblib==1.7.0
-tensorflow==1.1.0
+tensorflow==1.14.0
 terminado @ file:///home/conda/feedstock_root/build_artifacts/terminado_1605116895878/work
 testpath==0.4.4
 threadpoolctl @ file:///tmp/tmp9twdgx9k/threadpoolctl-2.1.0-py3-none-any.whl
