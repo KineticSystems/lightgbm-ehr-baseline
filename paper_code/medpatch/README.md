@@ -38,6 +38,13 @@ conda env create -f environment.yml
 conda activate medpatch
 ```
 
+The historical `environment.yml` and `requirements.txt` omit Dask Distributed:
+MedPatch does not use its scheduler or `Client`/`LocalCluster` APIs. Dask and
+Swifter remain available without the distributed scheduler. To update an existing
+environment, recreate it from the revised manifest or, with that environment
+active, run `python -m pip uninstall distributed`. Reinstalling requirements alone
+does not remove an already installed package.
+
 Dataset
 -------------
 We use the following datasets for our experiments:

@@ -217,7 +217,6 @@ dependencies:
       - contextvars==2.4
       - dask==2021.3.0
       - datasketch==1.6.5
-      - distributed==2021.3.0
       - docker-pycreds==0.4.0
       - einops==0.4.1
       - et-xmlfile==1.1.0
