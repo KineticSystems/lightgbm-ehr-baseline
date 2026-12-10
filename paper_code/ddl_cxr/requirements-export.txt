@@ -56,6 +56,7 @@ kiwisolver==1.4.7
 kornia==0.7.2
 kornia_rs==0.1.14
 labels==20.1.0
+lightning-utilities==0.11.9
 Markdown==3.7
 MarkupSafe==2.1.5
 matplotlib==3.4.3
@@ -83,7 +84,7 @@ Pygments==2.19.2
 pyparsing==3.1.4
 python-dateutil==2.9.0.post0
 pytoml==0.1.21
-pytorch-lightning==1.4.2
+pytorch-lightning==1.8.6
 pytz==2026.3.post1
 PyYAML==6.0.1
 regex==2024.11.6
@@ -99,6 +100,7 @@ smmap==5.0.3
 taming-transformers-rom1504==0.0.6
 tensorboard==2.14.0
 tensorboard-data-server==0.7.2
+tensorboardX==2.6.2.2
 test_tube==0.7.5
 threadpoolctl==3.5.0
 tokenizers==0.19.1
@@ -107,7 +109,7 @@ torchmetrics==0.7.0
 torchvision==0.10.1
 tqdm==4.61.2
 transformers==4.40.2
-typing-extensions==3.10.0.2
+typing-extensions==4.13.2
 tzdata==2026.3
 urllib3==2.2.3
 urwid==2.6.16
