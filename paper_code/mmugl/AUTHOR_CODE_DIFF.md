@@ -38,3 +38,8 @@ setup_gpu_env.sh
 
 status: UPSTREAM_FILES_UNCHANGED
 ```
+
+
+## Joblib security maintenance
+
+The independent Python 3.8 Conda snapshot now selects the published conda-forge Joblib 1.2.0 noarch build for CVE-2022-21797. The separate export already uses 1.4.2. Recreate the Conda environment and validate the model/export workflow before relying on reproduced results.

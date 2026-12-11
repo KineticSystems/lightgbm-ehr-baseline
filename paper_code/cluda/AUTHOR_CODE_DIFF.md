@@ -52,3 +52,8 @@ test_split_rng_compat.R
 
 status: UPSTREAM_FILES_UNCHANGED
 ```
+
+
+## Joblib security maintenance
+
+The original Python 3.6 author environment uses upstream Joblib 1.1.1, which backports the CVE-2022-21797 fix; the independent Python 3.9 export uses 1.2.0. Recreate each environment from its own requirements file and rerun its cohort checks. The version-only <1.2.0 scanner rule may continue to flag the upstream 1.1.1 backport; no finding suppression is added.

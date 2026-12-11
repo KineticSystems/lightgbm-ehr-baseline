@@ -169,3 +169,8 @@ requirements-export.txt
 
 status: UPSTREAM_FILES_CHANGED
 ```
+
+
+## Joblib security maintenance
+
+The historical Python 3.6 author Conda and pip manifests now select upstream Joblib 1.1.1, including its CVE-2022-21797 security backport. The old local pip build reference is replaced by the published release. This avoids forcing Joblib 1.2.0, whose upstream Python requirement is >=3.7, into the frozen Python 3.6 native environment. Recreate the environment; the version-only <1.2.0 scanner rule may still flag the backport. No finding suppression is added.
