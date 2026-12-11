@@ -35,6 +35,12 @@ virtualenv.
 produced in, pinned to exact versions. Any tool that can create a
 virtualenv and install those pins will do; `uv` is only a convenience.
 
+Lightning is updated to 1.8.6 for CVE-2022-0845 and CVE-2021-4118.
+Recreate existing environments with the commands above; editing these pins does
+not update installed packages. Training now uses TensorBoardLogger in the same
+`testtube` log directory, including DDL-CXR image summaries. Revalidate any
+reproduced metrics and checkpoints after rebuilding the environment.
+
 ## 2. Point it at the data
 
 Set the following in `workflows/data_paths.local.sh` at the release
