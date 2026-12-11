@@ -5,4 +5,4 @@
 h5py==3.11.0
 numpy==2.1.1
 polars==1.7.1
-pyarrow==22.0.0
+pyarrow==23.0.1

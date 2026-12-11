@@ -26,7 +26,7 @@ networkx==3.6.1
 numpy==1.26.4
 pandas==2.2.3
 polars==1.33.1
-pyarrow==21.0.0
+pyarrow==23.0.1
 python-dateutil==2.9.0.post0
 pytz==2026.3.post1
 scikit-learn==1.6.1

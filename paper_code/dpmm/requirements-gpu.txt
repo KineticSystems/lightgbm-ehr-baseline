@@ -5,7 +5,7 @@
 numpy==2.0.1
 pandas==2.2.3
 polars==1.43.2
-pyarrow==22.0.0
+pyarrow==23.0.1
 scipy==1.14.1
 scikit-learn==1.5.2
 matplotlib==3.9.2
