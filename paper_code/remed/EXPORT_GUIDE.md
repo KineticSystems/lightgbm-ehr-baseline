@@ -59,11 +59,6 @@ set `REMED_ARTIFACT_ROOT` to wherever you keep them:
   overrides it. `README.md` here is the authors' own account of the
   pipeline and where these come from.
 
-The dependency pins include a Transformers security refresh to 4.36.2.
-Recreate the environment and rerun the export, cohort, and batch checks below
-before relying on results; the previous frozen environment does not validate
-the refreshed dependencies.
-
 ## 2. Point it at the data
 
 Set the following in `workflows/data_paths.local.sh` at the release

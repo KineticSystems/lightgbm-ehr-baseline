@@ -28,6 +28,13 @@ env PIP_CACHE_DIR="$UV_CACHE_ROOT" TMPDIR="$PIP_TMP_ROOT" \
   "$GPU_ENV/bin/python" -m pip install \
   -r "$PAPER_ROOT/requirements-gpu.txt"
 
+# The released Lightning pin has stale metadata requiring PyYAML <=5.4.1,
+# while the released DiPro requirements explicitly pin PyYAML 6.0.1.  Install
+# Lightning itself without dependency resolution after installing its actual
+# runtime dependencies above; this preserves both author pins.
+env PIP_CACHE_DIR="$UV_CACHE_ROOT" TMPDIR="$PIP_TMP_ROOT" \
+  "$GPU_ENV/bin/python" -m pip install --no-deps pytorch-lightning==1.4.2
+
 if [[ ! -f "$RESNET_SOURCE" ]]; then
   echo "Missing verified released ResNet-50 artifact: $RESNET_SOURCE" >&2
   exit 1
