@@ -41,7 +41,11 @@ The implementation of the baselines is adopted from the original papers, and fro
 
 ### CLUDA
 
-We used Python 3.6.5 in our experiments. 
+The authors used Python 3.6.5 in their experiments. This maintained copy uses
+Python 3.10.20 (see `.python-version`) so Dependabot can process its requirements.
+The numerical and Torch packages were updated for Python 3.10 compatibility;
+use the earlier repository revision for the historical training environment.
+For cohort export and revalidation, follow [EXPORT_GUIDE.md](EXPORT_GUIDE.md).
 
 You can install the requirement libraries via `pip install -r requirements.txt` into your new virtual Python environment.
 

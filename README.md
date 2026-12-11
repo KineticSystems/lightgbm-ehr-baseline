@@ -51,8 +51,9 @@ Take the exact commands from the guide; the shape above is only the outline.
 Every paper builds its own virtualenv at `.venv` in its own directory. Their
 interpreters span Python 3.8 to 3.11 and their pinned dependencies conflict, so
 the environments are never shared, and none of them is the one the baseline runs
-in. `requirements-export.txt` is the frozen environment that paper's export was
-produced in.
+in. `requirements-export.txt` pins each paper's export environment. CLUDA has
+been migrated from Python 3.9 to 3.10 for Dependabot compatibility; its
+`EXPORT_GUIDE.md` describes the dependency changes and required revalidation.
 
 Nothing here needs a GPU. Eighteen of the twenty papers pin torch, and their
 guides install the CPU build first, as above: it is several times smaller than

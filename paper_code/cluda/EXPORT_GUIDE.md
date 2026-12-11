@@ -8,15 +8,15 @@ Paper: Contrastive Learning for Unsupervised Domain Adaptation of Time Series
 
 ## 1. Build this paper's environment
 
-This paper's code runs on Python 3.9.25. Each paper pins its own
+This paper's code runs on Python 3.10.20. Each paper pins its own
 interpreter and dependency set, several of which conflict with each
 other, so every paper gets its own virtualenv and none of them are
 shared. The scripts here require exactly one thing: that
 `.venv/bin/python` exists in this directory.
 
 ```
-uv venv --seed --python 3.9.25 .venv
-.venv/bin/pip install torch==1.10.2+cpu \
+uv venv --seed --python 3.10.20 .venv
+.venv/bin/pip install torch==1.11.0+cpu \
     --index-url https://download.pytorch.org/whl/cpu
 uv pip install --python .venv/bin/python -r requirements-export.txt
 ```
@@ -31,9 +31,16 @@ its CPU wheels on its own index, which a resolver cannot merge with
 PyPI for the same package; `--seed` is what puts `pip` in the
 virtualenv.
 
-`requirements-export.txt` is the frozen environment these exports were
-produced in, pinned to exact versions. Any tool that can create a
-virtualenv and install those pins will do; `uv` is only a convenience.
+`requirements-export.txt` pins the Python 3.10-compatible export environment.
+The original exports used Python 3.9.25. The interpreter and packages without
+Python 3.10 wheels were upgraded so Dependabot can process this directory;
+the obsolete `dataclasses` backport was removed because Python includes it.
+Recreate an existing `.venv` with the commands above, then rerun
+`./check_cohort.sh` and `./check_batch.sh` before using an export for experiments.
+The synthetic `test_export.py` checks do not establish full-cohort or model
+metric equivalence. Use the earlier repository revision to recreate the
+historical environment. Any tool that can install the pins will do; `uv` is
+only a convenience.
 
 Beyond Python, this paper needs:
 
