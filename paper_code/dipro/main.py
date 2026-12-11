@@ -471,15 +471,15 @@ if __name__ == "__main__":
         # default logger configs
         default_logger_cfgs = {
             
-            "tensorboard": {
-                "target": "pytorch_lightning.loggers.TensorBoardLogger",
+            "testtube": {
+                "target": "pytorch_lightning.loggers.TestTubeLogger",
                 "params": {
                     "name": "testtube",
                     "save_dir": logdir,
                 }
             },
         }
-        default_logger_cfg = default_logger_cfgs["tensorboard"]
+        default_logger_cfg = default_logger_cfgs["testtube"]
         if "logger" in lightning_config:
             logger_cfg = lightning_config.logger
         else:

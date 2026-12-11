@@ -1,11 +1,10 @@
-# Released DPMM Python environment, with the Torch/CUDA family and the
+# Released DPMM Python environment, with only the Torch/CUDA family and the
 # Torch-required SymPy patch level changed for Blackwell sm_120 execution.
-# NLTK is upgraded to the supported security release.
 --extra-index-url https://download.pytorch.org/whl/cu128
 numpy==2.0.1
 pandas==2.2.3
 polars==1.43.2
-pyarrow==23.0.1
+pyarrow==22.0.0
 scipy==1.14.1
 scikit-learn==1.5.2
 matplotlib==3.9.2
@@ -14,7 +13,7 @@ tokenizers==0.20.0
 huggingface-hub==0.25.1
 safetensors==0.4.5
 wandb==0.18.2
-nltk==3.10.4
+nltk==3.9.1
 packaging==24.1
 PyYAML==6.0.1
 regex==2024.9.11

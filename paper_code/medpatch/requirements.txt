@@ -22,6 +22,7 @@ dataclasses @ file:///home/conda/feedstock_root/build_artifacts/dataclasses_1628
 datasketch==1.6.5
 decorator==4.4.2
 defusedxml==0.6.0
+distributed==2021.3.0
 docker-pycreds==0.4.0
 einops==0.4.1
 entrypoints @ file:///home/conda/feedstock_root/build_artifacts/entrypoints_1605121927639/work/dist/entrypoints-0.3-py2.py3-none-any.whl
@@ -44,7 +45,7 @@ ipython-genutils==0.2.0
 ipywidgets @ file:///home/conda/feedstock_root/build_artifacts/ipywidgets_1609995587151/work
 jedi @ file:///home/conda/feedstock_root/build_artifacts/jedi_1605054537831/work
 Jinja2==2.11.2
-joblib==1.1.1
+joblib @ file:///tmp/build/80754af9/joblib_1601912903842/work
 jsonref==0.2
 jsonschema @ file:///home/conda/feedstock_root/build_artifacts/jsonschema_1614815863336/work
 jupyter-client @ file:///tmp/build/80754af9/jupyter_client_1601311786391/work
@@ -113,6 +114,7 @@ sacremoses==0.0.53
 scikit-learn @ file:///tmp/build/80754af9/scikit-learn_1621365798935/work
 scipy @ file:///home/conda/feedstock_root/build_artifacts/scipy_1595583580052/work
 Send2Trash==1.5.0
+sentence-transformers==2.2.2
 sentencepiece==0.2.0
 sentry-sdk==1.9.0
 setproctitle==1.2.3
@@ -125,7 +127,7 @@ statsmodels==0.12.2
 swagger-spec-validator @ file:///home/conda/feedstock_root/build_artifacts/swagger-spec-validator_1593189905517/work
 swifter==1.4.0
 tblib==1.7.0
-tensorflow==1.14.0
+tensorflow==1.1.0
 terminado @ file:///home/conda/feedstock_root/build_artifacts/terminado_1605116895878/work
 testpath==0.4.4
 threadpoolctl @ file:///tmp/tmp9twdgx9k/threadpoolctl-2.1.0-py3-none-any.whl

@@ -43,11 +43,6 @@ folder they published them in; the exporter expects the
 `in-hospital-mortality` directory from it. Point `MCP_LIST_ROOT` at
 that directory, or place it at the default path the scripts name.
 
-The dependency pins include a Transformers security refresh to 4.36.2.
-Recreate the environment and rerun the export, cohort, and batch checks below
-before relying on results; the previous frozen environment does not validate
-the refreshed dependencies.
-
 ## 2. Point it at the data
 
 Set the following in `workflows/data_paths.local.sh` at the release

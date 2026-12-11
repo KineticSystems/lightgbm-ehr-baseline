@@ -19,32 +19,11 @@ upstream: https://github.com/nyuad-cai/MedPatch.git
 commit: f33c5ed61c0ea00c28051bb2b7b50ed50485b90b
 path: .
 tree: 34f1cc3f6a317f63fa9dcce01a33c338eade7182
-modified_upstream_files: 3
+modified_upstream_files: 1
 deleted_upstream_files: 64
 additive_local_files: 11
 
 MODIFIED UPSTREAM FILES
-
---- environment.yml (mode 100644 -> 100644)
---- upstream/environment.yml
-+++ local/environment.yml
-@@ -176,7 +176,7 @@
-   - smmap=4.0.0=pyhd8ed1ab_1
-   - sqlite=3.33.0=h4cf870e_1
-   - swagger-spec-validator=2.7.3=pyh9f0ad1d_0
--  - tensorflow=1.1.0=py36_0
-+  - tensorflow=1.14.0=eigen_py36hb2cf719_0
-   - terminado=0.9.1=py36h5fab9bb_1
-   - testpath=0.4.4=py_0
-   - threadpoolctl=2.1.0=pyh5ca1d4c_0
-@@ -240,7 +240,6 @@
-       - rapidfuzz==2.11.1
-       - regex==2023.8.8
-       - sacremoses==0.0.53
--      - sentence-transformers==2.2.2
-       - sentencepiece==0.2.0
-       - sentry-sdk==1.9.0
-       - setproctitle==1.2.3
 
 --- mimic4extract/mimic3benchmark/mimic3csv.py (mode 100644 -> 100644)
 --- upstream/mimic4extract/mimic3benchmark/mimic3csv.py
@@ -66,27 +45,6 @@ MODIFIED UPSTREAM FILES
      if data_stats.curr_subject_id != '':
          write_current_observations()
 +    print('retained_event_rows {}: {}'.format(table.lower(), retained_rows))
-
---- requirements.txt (mode 100644 -> 100644)
---- upstream/requirements.txt
-+++ local/requirements.txt
-@@ -114,7 +114,6 @@
- scikit-learn @ file:///tmp/build/80754af9/scikit-learn_1621365798935/work
- scipy @ file:///home/conda/feedstock_root/build_artifacts/scipy_1595583580052/work
- Send2Trash==1.5.0
--sentence-transformers==2.2.2
- sentencepiece==0.2.0
- sentry-sdk==1.9.0
- setproctitle==1.2.3
-@@ -127,7 +126,7 @@
- swagger-spec-validator @ file:///home/conda/feedstock_root/build_artifacts/swagger-spec-validator_1593189905517/work
- swifter==1.4.0
- tblib==1.7.0
--tensorflow==1.1.0
-+tensorflow==1.14.0
- terminado @ file:///home/conda/feedstock_root/build_artifacts/terminado_1605116895878/work
- testpath==0.4.4
- threadpoolctl @ file:///tmp/tmp9twdgx9k/threadpoolctl-2.1.0-py3-none-any.whl
 
 DELETED UPSTREAM FILES
 datasets/__pycache__/DataFusion.cpython-36.pyc
@@ -169,8 +127,3 @@ requirements-export.txt
 
 status: UPSTREAM_FILES_CHANGED
 ```
-
-
-## Joblib security maintenance
-
-The historical Python 3.6 author Conda and pip manifests now select upstream Joblib 1.1.1, including its CVE-2022-21797 security backport. The old local pip build reference is replaced by the published release. This avoids forcing Joblib 1.2.0, whose upstream Python requirement is >=3.7, into the frozen Python 3.6 native environment. Recreate the environment; the version-only <1.2.0 scanner rule may still flag the backport. No finding suppression is added.

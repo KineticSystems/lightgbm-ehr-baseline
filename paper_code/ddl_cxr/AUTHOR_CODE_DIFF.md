@@ -5,11 +5,11 @@ below. This file is the complete difference between that commit and the copy in
 this directory, so every deviation from the published code is visible without
 cloning anything.
 
-The baseline report below has three parts. **Modified upstream files** are the authors' files we had to
+It has three parts. **Modified upstream files** are the authors' files we had to
 change, shown as unified diffs. **Deleted upstream files** are files we removed.
 **Additive local files** are the files we wrote: the exporter, its checks, and
-their support code. The subsequent security delta after that report records additional changes
-to the baseline; read both to reconstruct the current local deviations.
+their support code. Nothing else in this directory differs from the authors'
+release.
 
 Regenerate with `scripts/check-paper-code-diff ddl_cxr`.
 
@@ -288,77 +288,4 @@ verify_predictor_runs.py
 verify_predictor_runs.sh
 
 status: UPSTREAM_FILES_CHANGED
-```
-
-## Subsequent security delta
-
-The baseline report above predates the Lightning security upgrade. This delta
-is relative to repository commit `44ad5613a618d679551cc02e75596dcff1138226` and adds changes to
-the vendored training entry point and requirements. Additive export/GPU files
-and guides also carry the corresponding environment changes.
-
-```diff
-diff --git a/paper_code/ddl_cxr/main.py b/paper_code/ddl_cxr/main.py
-index 1658b9f..c3397f4 100644
---- a/paper_code/ddl_cxr/main.py
-+++ b/paper_code/ddl_cxr/main.py
-@@ -334,7 +334,7 @@ class ImageLogger(Callback):
-         self.batch_freq_val = batch_frequency_val
-         self.max_images = max_images
-         self.logger_log_images = {
--            pl.loggers.TestTubeLogger: self._testtube,
-+            pl.loggers.TensorBoardLogger: self._tensorboard,
-         }
-         self.log_steps = [2 ** n for n in range(int(np.log2(self.batch_freq_train)) + 1)]
-         if not increase_log_steps:
-@@ -347,7 +347,7 @@ class ImageLogger(Callback):
-         self.log_first_step = log_first_step
- 
-     @rank_zero_only
--    def _testtube(self, pl_module, images, batch_idx, split):
-+    def _tensorboard(self, pl_module, images, batch_idx, split):
-         for k in images:
-             grid = torchvision.utils.make_grid(images[k])
-             grid = (grid + 1.0) / 2.0  # -1,1 -> 0,1; c,h,w
-@@ -606,15 +606,15 @@ if __name__ == "__main__":
-         # default logger configs
-         default_logger_cfgs = {
-             
--            "testtube": {
--                "target": "pytorch_lightning.loggers.TestTubeLogger",
-+            "tensorboard": {
-+                "target": "pytorch_lightning.loggers.TensorBoardLogger",
-                 "params": {
-                     "name": "testtube",
-                     "save_dir": logdir,
-                 }
-             },
-         }
--        default_logger_cfg = default_logger_cfgs["testtube"]
-+        default_logger_cfg = default_logger_cfgs["tensorboard"]
-         if "logger" in lightning_config:
-             logger_cfg = lightning_config.logger
-         else:
-diff --git a/paper_code/ddl_cxr/requirements.txt b/paper_code/ddl_cxr/requirements.txt
-index 6313f78..fb2359c 100644
---- a/paper_code/ddl_cxr/requirements.txt
-+++ b/paper_code/ddl_cxr/requirements.txt
-@@ -13,7 +13,7 @@ packaging==21.0
- pandas==2.0.3
- Pillow==10.4.0
- pudb==2024.1
--pytorch_lightning==1.4.2
-+pytorch_lightning==1.8.6
- PyYAML==6.0.1
- Requests==2.31.0
- scikit_learn==1.3.0
-@@ -22,7 +22,7 @@ setuptools==52.0.0
- # torchvision==0.10.1
- tqdm==4.61.2
- transformers==4.40.2
--typing_extensions==3.10.0.2
-+typing_extensions==4.13.2
- wandb==0.16.6
- torchmetrics==0.7.0
- test-tube
 ```
