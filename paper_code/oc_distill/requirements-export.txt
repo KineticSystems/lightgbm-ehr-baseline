@@ -42,7 +42,7 @@ packaging==26.3
 pandas==2.3.3
 pillow==12.3.0
 polars==0.20.31
-pyarrow==17.0.0
+pyarrow==23.0.1
 Pygments==2.21.0
 pyparsing==3.3.2
 python-dateutil==2.9.0.post0
